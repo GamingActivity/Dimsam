@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIMSUM - Menu Dimsum</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#FFF8F0;color:#222;min-height:100vh;padding-bottom:110px}
+.header{background:linear-gradient(135deg,#FF4D2E,#FF7A00);color:#fff;padding:28px 20px 90px;text-align:center;position:relative;overflow:hidden;border-radius:0 0 30px 30px}
+.header h1{font-family:'Playfair Display',serif;font-size:38px;line-height:1;letter-spacing:-1px}
+.header h1 span{font-size:16px;display:block;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:4px;margin-top:6px;font-weight:700;opacity:.9}
+.header p{font-size:13px;opacity:.9;margin-top:10px}
+.badge{display:inline-block;background:#fff;color:#FF4D2E;padding:6px 12px;border-radius:100px;font-size:11px;font-weight:800;margin-top:14px}
+.admin-top{display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;padding:9px 16px;border-radius:100px;font-size:13px;font-weight:800;margin-top:12px;text-decoration:none}
+.wrap{max-width:480px;margin:-55px auto 0;padding:0 16px}
+.search{background:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.12);position:relative;z-index:2}
+.search input{border:none;outline:none;flex:1;font-size:14px}
+.search span{font-size:18px}
+.cat{display:flex;gap:8px;overflow-x:auto;padding:16px 2px;scrollbar-width:none}
+.cat::-webkit-scrollbar{display:none}
+.cat button{white-space:nowrap;border:1px solid #FFE0D6;background:#fff;padding:10px 16px;border-radius:100px;font-size:13px;font-weight:700;cursor:pointer}
+.cat button.active{background:#FF4D2E;color:#fff;border-color:#FF4D2E}
+.promo{background:#1A1A1A;color:#fff;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.promo b{font-size:16px;line-height:1.3}
+.promo span{font-size:12px;color:#FFC107;display:block;margin-top:4px}
+.promo .diskon{font-size:32px;font-weight:800;color:#FFD700}
+.card{background:#fff;border-radius:20px;padding:12px;display:flex;gap:12px;margin-bottom:12px;box-shadow:0 4px 18px rgba(0,0,0,.06);border:1px solid #FFF0E8}
+.card-img{width:88px;height:88px;min-width:88px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.card-info{flex:1}
+.card-info h3{font-size:14px;font-weight:800;line-height:1.3}
+.card-info p{font-size:11.5px;color:#888;line-height:1.4;margin-top:3px}
+.stars{font-size:11px;color:#FFB300;margin-top:5px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{font-weight:800;font-size:15px}
+.price s{font-size:11px;color:#AAA;font-weight:400;margin-left:4px}
+.add-btn{background:#FF4D2E;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px;font-weight:800;cursor:pointer}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #FF4D2E;background:#fff;color:#FF4D2E;font-weight:800;cursor:pointer}
+.qty b{font-size:14px}
+.cart-bar{position:fixed;bottom:16px;left:16px;right:16px;max-width:448px;margin:auto;background:#1A1A1A;color:#fff;border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:10}
+.cart-bar small{color:#AAA;font-size:11px;display:block}
+.cart-bar b{font-size:14px}
+.cart-btn{background:#FF4D2E;color:#fff;border:none;padding:10px 18px;border-radius:12px;font-weight:800;cursor:pointer}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}
+.popup.open{display:flex}
+.popup-box{background:#fff;width:100%;max-width:480px;margin:auto;border-radius:24px 24px 0 0;padding:20px;max-height:80vh;overflow:auto}
+.popup-box h3{font-size:18px}
+.popup-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #EEE;font-size:13px}
+.total-row{display:flex;justify-content:space-between;font-weight:800;padding:14px 0;font-size:15px}
+.checkout{width:100%;background:#25D366;color:#fff;border:none;padding:15px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;display:block;text-align:center;text-decoration:none}
+.close{float:right;border:none;background:#F0F0F0;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.admin-box{background:#E8F5E9;border:1px solid #25D366;border-radius:14px;padding:12px;margin-top:12px;font-size:12px;line-height:1.5;text-align:center}
+.admin-box b{color:#128C4B}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1 id="namaToko">DIMSUM<span>DIMSUM • ENAK • LUMER</span></h1>
+  <p>Dimsum fresh, dibuat setiap hari. Halal 100%.</p>
+  <div class="badge">🔥 GRATIS ONGKIR - MIN. 30RB</div>
+  <br>
+  <a class="admin-top" id="adminAtas" href="https://wa.me/6282179022284?text=min%20beli%20dimsum%20dong%20%F0%9F%99%8F%0A%0Amin%20mau%20tanya-tanya%20dulu%20boleh%3F%0AMasih%20ada%20dimsum%20nya%20min%3F" target="_blank">💬 Hubungi Admin</a>
+</div>
+
+<div class="wrap">
+  <div class="search"><span>🔍</span><input id="cari" placeholder="Cari dimsum... ayam, keju, mentai..." oninput="filterMenu()"></div>
+
+  <div class="cat">
+    <button class="active" onclick="filterCat('all',this)">Semua</button>
+    <button onclick="filterCat('kukus',this)">Kukus 🥟</button>
+    <button onclick="filterCat('goreng',this)">Goreng 🍤</button>
+    <button onclick="filterCat('mentai',this)">Mentai 🔥</button>
+    <button onclick="filterCat('paket',this)">Paket Hemat 📦</button>
+    <button onclick="filterCat('minum',this)">Minuman 🧋</button>
+  </div>
+
+  <div class="promo"><div><b>BELI 2 GRATIS 1</b><span>Semua Dimsum Kukus • Hari Ini Aja</span></div><div class="diskon">50%</div></div>
+
+  <div id="listMenu"></div>
+
+  <div class="admin-box">
+    <b>📞 HUBUNGI ADMIN</b><br>
+    Ada yang mau ditanya? Klik tombol hijau di bawah, langsung chat ke WA pembuat dimsum.<br>
+    Nomor Admin: <b>+62 821-7902-2284</b>
+  </div>
+</div>
+
+<div class="cart-bar" id="cartBar" style="display:none" onclick="bukaCart()">
+  <div><small id="cartInfo">0 item</small><b id="cartTotal">Rp 0</b></div>
+  <button class="cart-btn">Lihat Keranjang →</button>
+</div>
+
+<div class="popup" id="popup" onclick="if(event.target==this) tutupCart()">
+  <div class="popup-box">
+    <button class="close" onclick="tutupCart()">✕</button>
+    <h3>Keranjang Kamu 🛒</h3>
+    <p style="font-size:12px;color:#888;margin-top:4px">Cek lagi pesanan lu bre</p>
+    <div id="cartList"></div>
+    <div class="total-row"><span>Total</span><span id="totalAkhir">Rp 0</span></div>
+    <a class="checkout" id="btnHubungiAdmin" href="https://wa.me/6282179022284" target="_blank">💬 HUBUNGI ADMIN - PESAN VIA WA</a>
+    <p style="font-size:11px;color:#999;text-align:center;margin-top:10px">Klik tombol di atas, langsung kebuka WA admin + chat otomatis</p>
+  </div>
+</div>
+
+<script>
+// NOMOR WA ADMIN - UDAH GANTI JADI NOMOR LU
+const NOMOR_WA = "6282179022284";
+const NAMA_TOKO = "DIMSUM";
+document.getElementById('namaToko').innerHTML = NAMA_TOKO + '<span>DIMSUM • ENAK • LUMER</span>';
+document.title = NAMA_TOKO + ' - Menu Dimsum';
+
+const menu = [
+  {id:1, nama:"Dimsum Ayam Original", desc:"Ayam juicy, gurih, isian padat. Paling laris!", harga:15000, coret:20000, kat:"kukus", emoji:"🥟", rating:"4.9 • 2.1rb terjual"},
+  {id:2, nama:"Dimsum Ayam Keju Lumer", desc:"Keju mozzarella meleleh di dalem. Wajib coba!", harga:18000, coret:22000, kat:"kukus", emoji:"🧀", rating:"5.0 • 1.8rb terjual"},
+  {id:3, nama:"Dimsum Mentai Bakar", desc:"Dibakar + saus mentai creamy pedas gurih.", harga:22000, coret:28000, kat:"mentai", emoji:"🔥", rating:"4.9 • 3.2rb terjual"},
+  {id:4, nama:"Dimsum Udang", desc:"Udang utuh, kenyal, manis alami.", harga:20000, coret:0, kat:"kukus", emoji:"🍤", rating:"4.8 • 900 terjual"},
+  {id:5, nama:"Dimsum Goreng Crispy", desc:"Digoreng garing di luar, juicy di dalem.", harga:17000, coret:0, kat:"goreng", emoji:"🍗", rating:"4.8 • 1.2rb terjual"},
+  {id:6, nama:"Dimsum Siomay Bandung", desc:"Siomay + bumbu kacang kental, pedas mantap.", harga:16000, coret:0, kat:"goreng", emoji:"🥜", rating:"4.7 • 800 terjual"},
+  {id:7, nama:"Paket Hemat Ber-2", desc:"4 Dimsum Ayam + 4 Keju + 2 Teh. Hemat 15rb!", harga:45000, coret:60000, kat:"paket", emoji:"📦", rating:"5.0 • 5rb terjual"},
+  {id:8, nama:"Paket Sultan Mentai", desc:"6 Mentai Bakar + 6 Keju + 2 Es Teh Jumbo.", harga:65000, coret:85000, kat:"paket", emoji:"👑", rating:"4.9 • 2rb terjual"},
+  {id:9, nama:"Es Teh Jumbo", desc:"Teh manis segar, es batu banyak.", harga:8000, coret:0, kat:"minum", emoji:"🧋", rating:"4.8 • 4rb terjual"},
+  {id:10, nama:"Thai Tea Creamy", desc:"Thai tea + cream cheese di atasnya.", harga:12000, coret:0, kat:"minum", emoji:"🧡", rating:"4.9 • 1.5rb terjual"},
+];
+let cart = {};
+let aktifCat = 'all';
+
+function formatRp(n){ return 'Rp ' + n.toLocaleString('id-ID'); }
+function buatLinkWA(){
+  let pesan = 'min beli dimsum dong 🙏\n\n';
+  if(Object.keys(cart).length===0){
+    pesan += 'min mau tanya-tanya dulu boleh?\nMasih ada dimsum nya min?';
+  } else {
+    pesan += 'Saya mau pesan:\n';
+    for(let id in cart){ let m=menu.find(x=>x.id==id); pesan+=`- ${m.nama} x ${cart[id]} = ${formatRp(m.harga*cart[id])}\n`; }
+    let total=0; for(let id in cart){ let m=menu.find(x=>x.id==id); total+=cart[id]*m.harga; }
+    pesan+=`\nTotal: ${formatRp(total)}\n\nMasih ready min? Mau order ya min 🙏`;
+  }
+  return 'https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent(pesan);
+}
+function render(){
+  let q = document.getElementById('cari').value.toLowerCase();
+  let html = '';
+  menu.forEach(m=>{
+    if(aktifCat!=='all' && m.kat!==aktifCat) return;
+    if(q && !m.nama.toLowerCase().includes(q)) return;
+    let jml = cart[m.id]||0;
+    let bg = m.kat=='mentai' ? '#FFF0E0' : m.kat=='goreng' ? '#FFF8E1' : m.kat=='paket' ? '#E8F5E9' : m.kat=='minum' ? '#E3F2FD' : '#FFEBEE';
+    html += `<div class="card">
+      <div class="card-img" style="background:${bg}">${m.emoji}</div>
+      <div class="card-info">
+        <h3>${m.nama}</h3>
+        <p>${m.desc}</p>
+        <div class="stars">⭐ ${m.rating}</div>
+        <div class="price-row">
+          <div class="price">${formatRp(m.harga)} ${m.coret?`<s>${formatRp(m.coret)}</s>`:''}</div>
+          ${jml==0 ? `<button class="add-btn" onclick="tambah(${m.id})">+</button>` : `<div class="qty"><button onclick="kurang(${m.id})">-</button><b>${jml}</b><button onclick="tambah(${m.id})">+</button></div>`}
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('listMenu').innerHTML = html || '<p style="text-align:center;color:#888;padding:30px">Gak ketemu bre, coba cari yang lain.</p>';
+  updateCart();
+  document.getElementById('adminAtas').href = buatLinkWA();
+  document.getElementById('btnHubungiAdmin').href = buatLinkWA();
+}
+function tambah(id){ cart[id]=(cart[id]||0)+1; render(); }
+function kurang(id){ cart[id]--; if(cart[id]<=0) delete cart[id]; render(); }
+function updateCart(){
+  let totalItem=0, totalHarga=0;
+  for(let id in cart){ let m=menu.find(x=>x.id==id); totalItem+=cart[id]; totalHarga+=cart[id]*m.harga; }
+  let bar=document.getElementById('cartBar');
+  if(totalItem>0){ bar.style.display='flex'; document.getElementById('cartInfo').innerText=totalItem+' item'; document.getElementById('cartTotal').innerText=formatRp(totalHarga); }
+  else bar.style.display='none';
+}
+function filterCat(kat, el){ aktifCat=kat; document.querySelectorAll('.cat button').forEach(b=>b.classList.remove('active')); el.classList.add('active'); render(); }
+function filterMenu(){ render(); }
+function bukaCart(){
+  let html='';
+  for(let id in cart){ let m=menu.find(x=>x.id==id); html+=`<div class="popup-item"><span>${m.emoji} ${m.nama} x ${cart[id]}</span><b>${formatRp(m.harga*cart[id])}</b></div>`; }
+  if(!html) html='<p style="padding:20px 0;text-align:center;color:#888">Keranjang masih kosong bre.</p>';
+  document.getElementById('cartList').innerHTML=html;
+  let total=0; for(let id in cart){ let m=menu.find(x=>x.id==id); total+=cart[id]*m.harga; }
+  document.getElementById('totalAkhir').innerText=formatRp(total);
+  document.getElementById('popup').classList.add('open');
+  document.getElementById('btnHubungiAdmin').href = buatLinkWA();
+}
+function tutupCart(){ document.getElementById('popup').classList.remove('open'); }
+render();
+</script>
+</body>
+  </html>
